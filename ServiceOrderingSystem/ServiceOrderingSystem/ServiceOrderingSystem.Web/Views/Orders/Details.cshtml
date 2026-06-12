@@ -1,0 +1,73 @@
+@model OrderDto
+@{
+    ViewData["Title"] = $"Замовлення #{Model.Id}";
+}
+
+<h1 class="mb-4">📋 Замовлення #@Model.Id</h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <strong>Деталі замовлення</strong>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr><th>Статус:</th><td><span class="badge bg-info">@Model.Status</span></td></tr>
+                    <tr><th>Дата створення:</th><td>@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td></tr>
+                    <tr><th>Дата виконання:</th><td>@Model.RequestedDate.ToString("dd.MM.yyyy")</td></tr>
+                    @if (!string.IsNullOrEmpty(Model.Notes))
+                    {
+                        <tr><th>Примітки:</th><td>@Model.Notes</td></tr>
+                    }
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><strong>Позиції замовлення</strong></div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Послуга</th>
+                            <th>Ціна</th>
+                            <th>Кількість</th>
+                            <th>Сума</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>@item.ServiceName</td>
+                                <td>₴ @item.UnitPrice.ToString("F2")</td>
+                                <td>@item.Quantity</td>
+                                <td>₴ @item.TotalPrice.ToString("F2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot class="table-light">
+                        <tr>
+                            <td colspan="3" class="text-end"><strong>Разом:</strong></td>
+                            <td><strong>₴ @Model.TotalPrice.ToString("F2")</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        @if (Model.Status == ServiceOrderingSystem.Common.Enums.OrderStatus.Pending)
+        {
+            <form method="post" action="/Orders/Cancel">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-danger w-100" onclick="return confirm('Скасувати замовлення?')">
+                    ❌ Скасувати замовлення
+                </button>
+            </form>
+        }
+        <a href="/Orders" class="btn btn-outline-secondary w-100 mt-2">← До моїх замовлень</a>
+    </div>
+</div>

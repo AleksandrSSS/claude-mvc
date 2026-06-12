@@ -1,0 +1,60 @@
+@model CatalogViewModel
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="row mb-5">
+    <div class="col-lg-12">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4">Ласкаво просимо! 👋</h1>
+            <p class="lead">Зручна система управління замовленнями послуг та товарів</p>
+            <a class="btn btn-primary btn-lg" href="/Catalog" role="button">Перейти до каталогу →</a>
+        </div>
+    </div>
+</div>
+
+<h2 class="mb-4">Популярні послуги</h2>
+<div class="row">
+    @foreach (var service in Model.Services ?? Enumerable.Empty<ServiceDto>())
+    {
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@service.Name</h5>
+                    <p class="card-text text-muted">@service.CategoryName</p>
+                    <p class="card-text">@service.Description?.Substring(0, Math.Min(100, service.Description?.Length ?? 0))...</p>
+                </div>
+                <div class="card-footer bg-white border-top">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 mb-0">₴ @service.BasePrice.ToString("F2")</span>
+                        <a href="/Catalog/Details/@service.Id" class="btn btn-sm btn-primary">Детальніше</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row mt-5">
+    <div class="col-lg-12">
+        <h2 class="mb-4">Про нас</h2>
+        <p class="lead">
+            Наша система надає простий та зручний спосіб замовити послуги та товари.
+            Ми працюємо з найкращими виконавцями та гарантуємо якість обслуговування.
+        </p>
+        <div class="row mt-4">
+            <div class="col-md-4 text-center">
+                <h4>✅ Надійність</h4>
+                <p>Усі послуги перевірені та протестовані</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <h4>⚡ Швидкість</h4>
+                <p>Швидка обробка та виконання замовлень</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <h4>💬 Підтримка</h4>
+                <p>Допомога доступна 24/7</p>
+            </div>
+        </div>
+    </div>
+</div>

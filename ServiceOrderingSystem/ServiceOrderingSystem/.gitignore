@@ -1,0 +1,58 @@
+# Binaries, caches and logs
+bin/
+obj/
+.vs/
+.vscode/
+*.log
+logs/
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+
+# Visual Studio cache/options
+.vs/
+*.user
+*.suo
+*.sln.docstates
+.vscode/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# Entity Framework
+Migrations/
+
+# User-specific files
+*.rsuser
+
+# Rider
+.idea/
+*.sln.iml
+
+# dotnet CLI
+*.json
+!appsettings.json
+!appsettings.Development.json
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,69 @@
+@model CatalogViewModel
+@{
+    ViewData["Title"] = "Каталог послуг";
+}
+
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <h1>Каталог послуг</h1>
+    </div>
+    <div class="col-lg-4">
+        <form action="/Catalog" method="get" class="d-flex">
+            <input type="search" name="search" class="form-control" placeholder="Пошук послуг..." value="@Model.SearchTerm" />
+            <button type="submit" class="btn btn-primary ms-2">🔍</button>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <h5 class="mb-3">Категорії</h5>
+        <div class="list-group">
+            <a href="/Catalog" class="list-group-item list-group-item-action @(Model.SelectedCategoryId == null ? "active" : "")">
+                Усі послуги
+            </a>
+            @foreach (var cat in Model.Categories ?? Enumerable.Empty<ServiceCategoryDto>())
+            {
+                <a href="?categoryId=@cat.Id" 
+                   class="list-group-item list-group-item-action @(Model.SelectedCategoryId == cat.Id ? "active" : "")">
+                    @cat.Name
+                    <span class="badge bg-secondary float-end">@cat.ServiceCount</span>
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        @if (!Model.Services.Any())
+        {
+            <div class="alert alert-info">
+                ℹ️ Послуг не знайдено
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                @foreach (var service in Model.Services)
+                {
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">@service.Name</h5>
+                                <p class="text-muted small">@service.CategoryName</p>
+                                <p class="card-text">@service.Description?.Substring(0, Math.Min(80, service.Description?.Length ?? 0))...</p>
+                            </div>
+                            <div class="card-footer bg-white border-top">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h6 mb-0">₴ @service.BasePrice.ToString("F2")</span>
+                                    <a href="/Catalog/Details/@service.Id" class="btn btn-sm btn-outline-primary">
+                                        Обрати →
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

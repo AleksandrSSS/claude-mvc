@@ -1,0 +1,55 @@
+@model ServiceDetailsViewModel
+@{
+    ViewData["Title"] = Model.Service.Name;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Catalog">Каталог</a></li>
+        <li class="breadcrumb-item active">@Model.Service.Name</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-lg-8">
+        <h1>@Model.Service.Name</h1>
+        <p class="lead">@Model.Service.Description</p>
+        <h3 class="text-primary">₴ @Model.Service.BasePrice.ToString("F2")</h3>
+
+        @if (Model.Service.Options.Any())
+        {
+            <h5 class="mt-4">Додаткові опції:</h5>
+            @foreach (var option in Model.Service.Options.Where(o => o.IsActive))
+            {
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" name="SelectedOptionIds" value="@option.Id" id="opt_@option.Id" />
+                    <label class="form-check-label" for="opt_@option.Id">
+                        @option.Name — +₴ @option.AdditionalPrice.ToString("F2")
+                        <small class="text-muted">(@option.Description)</small>
+                    </label>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form method="post" action="/Cart/Add">
+                    <input type="hidden" name="ServiceId" value="@Model.Service.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Кількість:</label>
+                        <input type="number" name="Quantity" value="1" min="1" max="100" class="form-control" />
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">
+                        🛒 Додати до кошика
+                    </button>
+                </form>
+
+                <a href="/Catalog" class="btn btn-outline-secondary w-100 mt-2">← Назад до каталогу</a>
+            </div>
+        </div>
+    </div>
+</div>

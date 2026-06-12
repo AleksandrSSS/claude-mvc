@@ -1,0 +1,76 @@
+@model IEnumerable<OrderDto>
+@{
+    ViewData["Title"] = "Мої замовлення";
+}
+
+<h1 class="mb-4">📋 Мої замовлення</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <p>У вас ще немає замовлень</p>
+        <a href="/Catalog" class="btn btn-primary">Перейти до каталогу</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Дата</th>
+                    <th>Дата виконання</th>
+                    <th>Статус</th>
+                    <th>Сума</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@order.RequestedDate.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            <span class="badge @GetStatusBadgeClass(order.Status)">
+                                @GetStatusText(order.Status)
+                            </span>
+                        </td>
+                        <td>₴ @order.TotalPrice.ToString("F2")</td>
+                        <td>
+                            <a href="/Orders/Details/@order.Id" class="btn btn-sm btn-info">
+                                👁️ Переглянути
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@functions {
+    string GetStatusBadgeClass(OrderStatus status) => status switch
+    {
+        OrderStatus.Draft => "bg-secondary",
+        OrderStatus.Pending => "bg-warning",
+        OrderStatus.InProgress => "bg-info",
+        OrderStatus.ReadyForPickup => "bg-primary",
+        OrderStatus.Completed => "bg-success",
+        OrderStatus.Cancelled => "bg-danger",
+        _ => "bg-secondary"
+    };
+
+    string GetStatusText(OrderStatus status) => status switch
+    {
+        OrderStatus.Draft => "Чернетка",
+        OrderStatus.Pending => "Очікує обробки",
+        OrderStatus.InProgress => "В обробці",
+        OrderStatus.ReadyForPickup => "Готове до отримання",
+        OrderStatus.Completed => "Завершено",
+        OrderStatus.Cancelled => "Скасовано",
+        _ => "Невідомо"
+    };
+}
